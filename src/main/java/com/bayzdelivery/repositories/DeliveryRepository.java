@@ -1,6 +1,6 @@
 package com.bayzdelivery.repositories;
 
-import com.bayzdelivery.model.Delivery;
+import com.bayzdelivery.model.entity.Delivery;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.rest.core.annotation.RestResource;
 

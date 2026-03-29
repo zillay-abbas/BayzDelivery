@@ -1,6 +1,6 @@
 package com.bayzdelivery.service;
 
-import com.bayzdelivery.model.Delivery;
+import com.bayzdelivery.model.entity.Delivery;
 
 public interface DeliveryService {
 
