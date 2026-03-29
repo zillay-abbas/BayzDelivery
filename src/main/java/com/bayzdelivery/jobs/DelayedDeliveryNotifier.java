@@ -1,6 +1,5 @@
 package com.bayzdelivery.jobs;
 
-import com.bayzdelivery.exceptions.GlobalExceptionHandler;
 import com.bayzdelivery.model.entity.Delivery;
 import com.bayzdelivery.repositories.DeliveryRepository;
 import org.slf4j.Logger;
