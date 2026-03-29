@@ -1,6 +1,10 @@
 package com.bayzdelivery.exceptions;
 
-import java.util.AbstractMap;
+import com.bayzdelivery.exceptions.custom.BadRequestException;
+import com.bayzdelivery.exceptions.custom.NotFoundException;
+import com.bayzdelivery.model.dto.response.BaseResponse;
+import com.bayzdelivery.model.enums.ResponseCode;
+import com.bayzdelivery.model.enums.ResponseMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -15,11 +19,37 @@ public class GlobalExceptionHandler {
 
   private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-  @ExceptionHandler
-  public ResponseEntity<AbstractMap.SimpleEntry<String, String>> handle(Exception exception) {
-    LOG.error("Request could not be processed: ", exception);
-    AbstractMap.SimpleEntry<String, String> response =
-        new AbstractMap.SimpleEntry<>("message", "Request could not be processed");
+
+  // Handle BadRequestException
+  @ExceptionHandler(BadRequestException.class)
+  public ResponseEntity<BaseResponse> handleBadRequest(BadRequestException ex) {
+    LOG.error("Bad request: ", ex);
+    BaseResponse response = new BaseResponse();
+    response.setResponseCode(ex.getCode());
+    response.setResponseMessage(ex.getMessageEnum());
+    response.setData(null);
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+  }
+
+  // Handle NotFoundException
+  @ExceptionHandler(NotFoundException.class)
+  public ResponseEntity<BaseResponse> handleNotFound(NotFoundException ex) {
+    LOG.error("Resource not found: ", ex);
+    BaseResponse response = new BaseResponse();
+    response.setResponseCode(ex.getCode());
+    response.setResponseMessage(ex.getMessageEnum());
+    response.setData(null);
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+  }
+
+  // Generic exception fallback
+  @ExceptionHandler(Exception.class)
+  public ResponseEntity<BaseResponse> handleGeneric(Exception ex) {
+    LOG.error("Unexpected error: ", ex);
+    BaseResponse response = new BaseResponse();
+    response.setResponseCode(ResponseCode.INTERNAL_SERVER_ERROR);
+    response.setResponseMessage(ResponseMessage.INTERNAL_SERVER_ERROR);
+    response.setData(null);
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
   }
 }

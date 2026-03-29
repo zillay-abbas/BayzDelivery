@@ -1,10 +1,16 @@
 package com.bayzdelivery.service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
+import com.bayzdelivery.exceptions.custom.BadRequestException;
+import com.bayzdelivery.exceptions.custom.NotFoundException;
 import com.bayzdelivery.model.dto.request.CreateNewDeliveryRequest;
+import com.bayzdelivery.model.dto.request.GetTopDeliveryRequest;
 import com.bayzdelivery.model.dto.response.BaseResponse;
+import com.bayzdelivery.model.dto.response.TopDeliveryManData;
 import com.bayzdelivery.model.entity.Person;
 import com.bayzdelivery.model.enums.DeliveryStatus;
 import com.bayzdelivery.model.enums.ResponseCode;
@@ -13,6 +19,7 @@ import com.bayzdelivery.repositories.DeliveryRepository;
 import com.bayzdelivery.model.entity.Delivery;
 import com.bayzdelivery.repositories.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,6 +31,7 @@ public class DeliveryServiceImpl implements DeliveryService {
   @Autowired
   PersonRepository personRepository;
 
+  @Override
   public BaseResponse save(CreateNewDeliveryRequest request) {
     BaseResponse response = new BaseResponse();
 
@@ -57,20 +65,66 @@ public class DeliveryServiceImpl implements DeliveryService {
     return response;
   }
 
+  @Override
   public BaseResponse findById(Long deliveryId) {
     BaseResponse response = new BaseResponse();
 
-    Optional<Delivery> optionalDelivery = deliveryRepository.findById(deliveryId);
-    if (optionalDelivery.isPresent()) {
+    Delivery delivery = deliveryRepository.findById(deliveryId)
+            .orElseThrow(() -> new NotFoundException(ResponseCode.NOT_FOUND, ResponseMessage.DELIVERY_NOT_FOUND));;
+
       response.setResponseCode(ResponseCode.SUCCESS);
       response.setResponseMessage(ResponseMessage.SUCCESS);
-      response.setData(optionalDelivery.get());
-    } else  {
-      response.setResponseCode(ResponseCode.NOT_FOUND);
-      response.setResponseMessage(ResponseMessage.NOT_FOUND);
-      response.setData("");
-    }
+      response.setData(delivery);
+
     return response;
+  }
+
+  @Override
+  public BaseResponse getTopDeliveryMenByCommission(GetTopDeliveryRequest request) {
+    BaseResponse response = new BaseResponse();
+
+    if (request.getStart() == null || request.getEnd() == null) {
+      throw new BadRequestException(ResponseCode.BAD_REQUEST, ResponseMessage.BAD_REQUEST);
+    }
+
+    if (request.getStart().isAfter(request.getEnd())) {
+      throw new BadRequestException(ResponseCode.BAD_REQUEST, ResponseMessage.BAD_REQUEST);
+    }
+
+    List<Object[]> results = deliveryRepository.findTopDeliveryMenByCommission(
+            request.getStart(), request.getEnd(), PageRequest.of(0, request.getLimit()));
+
+    List<TopDeliveryManData> data = results.stream()
+            .map(this::mapToTopDeliveryManData)
+            .toList();
+
+    response.setResponseCode(ResponseCode.SUCCESS);
+    response.setResponseMessage(ResponseMessage.SUCCESS);
+    response.setData(data);
+
+    return response;
+  }
+
+  private TopDeliveryManData mapToTopDeliveryManData(Object[] row) {
+
+    Long deliveryManId = (Long) row[0];
+    String deliveryManName = (String) row[1];
+
+    Double totalCommission = row[2] != null
+            ? ((Number) row[2]).doubleValue()
+            : 0.0;
+
+    Double averageCommission = row[3] != null
+            ? ((Number) row[3]).doubleValue()
+            : 0.0;
+
+    TopDeliveryManData dto = new TopDeliveryManData();
+    dto.setDeliveryManId(deliveryManId);
+    dto.setDeliveryManName(deliveryManName);
+    dto.setTotalCommission(totalCommission);
+    dto.setAverageCommission(averageCommission);
+
+    return dto;
   }
 
   private Long calculateCommission(Long distance, Long price) {
