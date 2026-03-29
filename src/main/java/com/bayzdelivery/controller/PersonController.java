@@ -1,10 +1,9 @@
 package com.bayzdelivery.controller;
 
-import java.util.List;
 
-import com.bayzdelivery.model.entity.Person;
+import com.bayzdelivery.model.dto.request.RegisterPersonRequest;
+import com.bayzdelivery.model.dto.response.BaseResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.bayzdelivery.service.PersonService;
 
@@ -16,22 +15,18 @@ public class PersonController {
   PersonService personService;
 
   @PostMapping(path = "/v1/person")
-  public ResponseEntity<Person> register(@RequestBody Person p) {
-    return ResponseEntity.ok(personService.save(p));
+  public BaseResponse register(@RequestBody RegisterPersonRequest request) {
+    return personService.save(request);
   }
 
   @GetMapping(path = "/v1/person")
-  public ResponseEntity<List<Person>> getAllPersons() {
-    return ResponseEntity.ok(personService.getAll());
+  public BaseResponse getAllPersons() {
+    return personService.getAll();
   }
 
   @GetMapping(path = "/v1/person/{person-id}")
-  public ResponseEntity<Person> getPersonById(@PathVariable(name="person-id", required=true)Long personId) {
-    Person person = personService.findById(personId);
-    if (person != null) {
-      return ResponseEntity.ok(person);
-    }
-    return ResponseEntity.notFound().build();
+  public BaseResponse getPersonById(@PathVariable(name="person-id", required=true)Long personId) {
+    return personService.findById(personId);
   }
 
 }

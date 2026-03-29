@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.bayzdelivery.model.dto.request.RegisterPersonRequest;
+import com.bayzdelivery.model.dto.response.BaseResponse;
+import com.bayzdelivery.model.enums.ResponseCode;
+import com.bayzdelivery.model.enums.ResponseMessage;
 import com.bayzdelivery.repositories.PersonRepository;
 import com.bayzdelivery.model.entity.Person;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,19 +20,50 @@ public class PersonServiceImpl implements PersonService {
     PersonRepository personRepository;
 
     @Override
-    public List<Person> getAll() {
-        List<Person> personList = new ArrayList<>();
-        personRepository.findAll().forEach(personList::add);
-        return personList;
+    public BaseResponse getAll() {
+        BaseResponse response = new BaseResponse();
+
+        List<Person> personList = personRepository.findAll();
+
+        response.setData(personList);
+        response.setResponseMessage(ResponseMessage.SUCCESS);
+        response.setResponseCode(ResponseCode.SUCCESS);
+        return response;
     }
 
-    public Person save(Person p) {
-        return personRepository.save(p);
+    public BaseResponse save(RegisterPersonRequest request) {
+        BaseResponse response = new BaseResponse();
+
+        Person personEntity = new Person();
+        personEntity.setName(request.getName());
+        personEntity.setEmail(request.getEmail());
+        personEntity.setRole(request.getRole());
+        personEntity.setRegistrationNumber(request.getRegistrationNumber());
+
+        Person person = personRepository.save(personEntity);
+        response.setData(person);
+        response.setResponseMessage(ResponseMessage.SUCCESS);
+        response.setResponseCode(ResponseCode.SUCCESS);
+        return response;
     }
 
     @Override
-    public Person findById(Long personId) {
+    public BaseResponse findById(Long personId) {
+        BaseResponse response = new BaseResponse();
+
         Optional<Person> dbPerson = personRepository.findById(personId);
-        return dbPerson.orElse(null);
+
+        if(dbPerson.isPresent()) {
+            Person person = dbPerson.get();
+            response.setData(person);
+            response.setResponseMessage(ResponseMessage.SUCCESS);
+            response.setResponseCode(ResponseCode.SUCCESS);
+        } else {
+            response.setResponseCode(ResponseCode.NOT_FOUND);
+            response.setResponseMessage(ResponseMessage.NOT_FOUND);
+            response.setData("");
+        }
+
+        return response;
     }
 }

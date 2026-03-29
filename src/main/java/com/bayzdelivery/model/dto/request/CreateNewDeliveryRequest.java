@@ -1,31 +1,51 @@
 package com.bayzdelivery.model.dto.request;
 
-import com.bayzdelivery.model.entity.Person;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-
-import java.time.Instant;
 
 public class CreateNewDeliveryRequest extends BaseRequest{
-    Instant startTime;
+    private Long distance;
+    private Long price;
+    private Long deliveryManId;
+    private Long customerId;
 
-    @Column(name = "end_time")
-    Instant endTime;
+    public Long getDistance() {
+        return distance;
+    }
 
-    @Column(name = "distance")
-    Long distance;
+    public void setDistance(Long distance) {
+        this.distance = distance;
+    }
 
-    @Column(name = "price")
-    Long price;
+    public Long getPrice() {
+        return price;
+    }
 
-    @Column(name = "commission")
-    Long commission;
+    public void setPrice(Long price) {
+        this.price = price;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "delivery_man_id", referencedColumnName = "id", nullable = false)
-    Person deliveryMan;
+    public Long getDeliveryManId() {
+        return deliveryManId;
+    }
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id", referencedColumnName = "id", nullable = false)
-    Person customer;
+    public void setDeliveryManId(Long deliveryManId) {
+        this.deliveryManId = deliveryManId;
+    }
+
+    public Long getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(Long customerId) {
+        this.customerId = customerId;
+    }
+
+    @Override
+    public String toString() {
+        return "CreateNewDeliveryRequest{" +
+                "distance=" + distance +
+                ", price=" + price +
+                ", deliveryManId=" + deliveryManId +
+                ", customerId=" + customerId +
+                '}';
+    }
 }

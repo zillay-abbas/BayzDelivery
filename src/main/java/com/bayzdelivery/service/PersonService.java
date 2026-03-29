@@ -1,13 +1,16 @@
 package com.bayzdelivery.service;
 
 import java.util.List;
+
+import com.bayzdelivery.model.dto.request.RegisterPersonRequest;
+import com.bayzdelivery.model.dto.response.BaseResponse;
 import com.bayzdelivery.model.entity.Person;
 
 public interface PersonService {
-  public List<Person> getAll();
+  public BaseResponse getAll();
 
-  public Person save(Person p);
+  public BaseResponse save(RegisterPersonRequest request);
 
-  public Person findById(Long personId);
+  public BaseResponse findById(Long personId);
 
 }

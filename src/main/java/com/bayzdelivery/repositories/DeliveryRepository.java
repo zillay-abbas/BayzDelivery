@@ -1,10 +1,16 @@
 package com.bayzdelivery.repositories;
 
 import com.bayzdelivery.model.entity.Delivery;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.data.rest.core.annotation.RestResource;
+import com.bayzdelivery.model.entity.Person;
+import com.bayzdelivery.model.enums.DeliveryStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-@RestResource(exported = false)
-public interface DeliveryRepository extends CrudRepository<Delivery, Long> {
+import java.time.Instant;
+import java.util.List;
+
+@Repository
+public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
+    boolean existsByDeliveryManAndStatus(Person deliveryMan, DeliveryStatus deliveryStatus);
 
 }
