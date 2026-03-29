@@ -16,31 +16,31 @@ public class Delivery implements Serializable{
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  Long id;
+  private Long id;
 
   @NotNull
   @Column(name = "start_time")
-  Instant startTime;
+  private Instant startTime;
 
   @Column(name = "end_time")
-  Instant endTime;
+  private Instant endTime;
 
   @Column(name = "distance")
-  Long distance;
+  private Long distance;
 
   @Column(name = "price")
-  Long price;
+  private Long price;
 
   @Column(name = "commission")
-  Long commission;
+  private Long commission;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "delivery_man_id", referencedColumnName = "id", nullable = false)
-  Person deliveryMan;
+  private Person deliveryMan;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "customer_id", referencedColumnName = "id", nullable = false)
-  Person customer;
+  private Person customer;
 
   public Long getId() {
     return id;
