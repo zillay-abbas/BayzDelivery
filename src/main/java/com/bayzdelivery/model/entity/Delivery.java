@@ -3,7 +3,6 @@ package com.bayzdelivery.model.entity;
 import java.io.Serializable;
 import java.time.Instant;
 
-import com.bayzdelivery.model.enums.DeliveryStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
@@ -42,10 +41,6 @@ public class Delivery implements Serializable{
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "customer_id", referencedColumnName = "id", nullable = false)
   private Person customer;
-
-  @Column(name = "status")
-  @Enumerated(EnumType.STRING)
-  private DeliveryStatus status;
 
   public Long getId() {
     return id;
@@ -111,14 +106,6 @@ public class Delivery implements Serializable{
     this.customer = customer;
   }
 
-  public DeliveryStatus getStatus() {
-    return status;
-  }
-
-  public void setStatus(DeliveryStatus status) {
-    this.status = status;
-  }
-
   @Override
   public int hashCode() {
     // Use only 'id' for hashCode to ensure stability and avoid issues with mutable fields in JPA entities
@@ -145,7 +132,6 @@ public class Delivery implements Serializable{
             ", commission=" + commission +
             ", deliveryMan=" + deliveryMan +
             ", customer=" + customer +
-            ", status=" + status +
             '}';
   }
 }
