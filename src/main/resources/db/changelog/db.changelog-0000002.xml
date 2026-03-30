@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="0000002_add_missing_columns" author="bayzdelivery">
+
+        <!-- Add role column to person -->
+        <addColumn tableName="person">
+            <column name="role" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <!-- Add commission column to delivery -->
+        <addColumn tableName="delivery">
+            <column name="commission" type="BIGINT"/>
+        </addColumn>
+
+        <!-- Make email unique -->
+        <addUniqueConstraint
+                tableName="person"
+                columnNames="email"
+                constraintName="uk_person_email"/>
+
+        <!-- Make foreign keys NOT NULL -->
+        <addNotNullConstraint tableName="delivery" columnName="delivery_man_id" columnDataType="BIGINT"/>
+        <addNotNullConstraint tableName="delivery" columnName="customer_id" columnDataType="BIGINT"/>
+
+        <!-- Add index for performance -->
+        <createIndex tableName="delivery" indexName="idx_delivery_time_deliveryman">
+            <column name="start_time"/>
+            <column name="end_time"/>
+            <column name="delivery_man_id"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -4,23 +4,23 @@ import com.bayzdelivery.model.enums.ResponseCode;
 import com.bayzdelivery.model.enums.ResponseMessage;
 
 public class BaseResponse {
-    private ResponseCode responseCode;
-    private ResponseMessage responseMessage;
+    private String responseCode;
+    private String responseMessage;
     private Object data;
 
-    public ResponseCode getResponseCode() {
+    public String getResponseCode() {
         return responseCode;
     }
 
-    public void setResponseCode(ResponseCode responseCode) {
+    public void setResponseCode(String responseCode) {
         this.responseCode = responseCode;
     }
 
-    public ResponseMessage getResponseMessage() {
+    public String getResponseMessage() {
         return responseMessage;
     }
 
-    public void setResponseMessage(ResponseMessage responseMessage) {
+    public void setResponseMessage(String responseMessage) {
         this.responseMessage = responseMessage;
     }
 

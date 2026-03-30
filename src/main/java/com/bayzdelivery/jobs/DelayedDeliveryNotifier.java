@@ -24,10 +24,16 @@ public class DelayedDeliveryNotifier {
 
     /**
      *  Use this method for the TASK 3
+     *
+     * NOTE: This method currently notifies support for all delayed deliveries.
+     * If in future the requirement is to notify **only once per delivery**,
+     * you could add a column like `isNotified` in the Delivery entity and set it to true
+     * after sending the notification. This prevents sending multiple notifications
+     * for the same delivery. (Not required for current assignment)
      */
     @Scheduled(fixedDelay = 30000)
     public void checkDelayedDeliveries() {
-        Instant threshold = Instant.now().minus(DELIVERY_TIMEOUT_MINUTES, ChronoUnit.MINUTES);
+        Instant threshold = Instant.now().minus(DELIVERY_TIMEOUT_MINUTES, ChronoUnit.SECONDS);
         List<Delivery> delayedDeliveries = deliveryRepository.findByStartTimeBeforeAndEndTimeIsNull(threshold);
 
         for (Delivery delivery : delayedDeliveries) {

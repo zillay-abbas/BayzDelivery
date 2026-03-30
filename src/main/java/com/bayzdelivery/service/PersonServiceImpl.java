@@ -26,8 +26,8 @@ public class PersonServiceImpl implements PersonService {
         List<Person> personList = personRepository.findAll();
 
         response.setData(personList);
-        response.setResponseMessage(ResponseMessage.SUCCESS);
-        response.setResponseCode(ResponseCode.SUCCESS);
+        response.setResponseMessage(ResponseMessage.SUCCESS.getMessage());
+        response.setResponseCode(ResponseCode.SUCCESS.getCode());
         return response;
     }
 
@@ -42,8 +42,8 @@ public class PersonServiceImpl implements PersonService {
 
         Person person = personRepository.save(personEntity);
         response.setData(person);
-        response.setResponseMessage(ResponseMessage.SUCCESS);
-        response.setResponseCode(ResponseCode.SUCCESS);
+        response.setResponseMessage(ResponseMessage.SUCCESS.getMessage());
+        response.setResponseCode(ResponseCode.SUCCESS.getCode());
         return response;
     }
 
@@ -56,11 +56,11 @@ public class PersonServiceImpl implements PersonService {
         if(dbPerson.isPresent()) {
             Person person = dbPerson.get();
             response.setData(person);
-            response.setResponseMessage(ResponseMessage.SUCCESS);
-            response.setResponseCode(ResponseCode.SUCCESS);
+            response.setResponseMessage(ResponseMessage.SUCCESS.getMessage());
+            response.setResponseCode(ResponseCode.SUCCESS.getCode());
         } else {
-            response.setResponseCode(ResponseCode.NOT_FOUND);
-            response.setResponseMessage(ResponseMessage.NOT_FOUND);
+            response.setResponseCode(ResponseCode.NOT_FOUND.getCode());
+            response.setResponseMessage(ResponseMessage.NOT_FOUND.getMessage());
             response.setData("");
         }
 

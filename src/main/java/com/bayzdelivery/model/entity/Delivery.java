@@ -34,11 +34,11 @@ public class Delivery implements Serializable{
   @Column(name = "commission")
   private Long commission;
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @ManyToOne(fetch = FetchType.EAGER)
   @JoinColumn(name = "delivery_man_id", referencedColumnName = "id", nullable = false)
   private Person deliveryMan;
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @ManyToOne(fetch = FetchType.EAGER)
   @JoinColumn(name = "customer_id", referencedColumnName = "id", nullable = false)
   private Person customer;
 

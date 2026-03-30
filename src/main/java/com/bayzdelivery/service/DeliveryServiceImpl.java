@@ -38,8 +38,8 @@ public class DeliveryServiceImpl implements DeliveryService {
         boolean hasOngoingDelivery = deliveryRepository.existsByDeliveryManAndEndTimeIsNull(deliveryMan);
 
         if (hasOngoingDelivery) {
-            response.setResponseCode(ResponseCode.DELIVERY_MAN_BUSY);
-            response.setResponseMessage(ResponseMessage.DELIVERY_MAN_BUSY);
+            response.setResponseCode(ResponseCode.DELIVERY_MAN_BUSY.getCode());
+            response.setResponseMessage(ResponseMessage.DELIVERY_MAN_BUSY.getMessage());
             response.setData("");
             return response;
         }
@@ -52,9 +52,17 @@ public class DeliveryServiceImpl implements DeliveryService {
         deliveryEntity.setPrice(request.getPrice());
         deliveryEntity.setCommission(commission);
 
+        Person reqDeliveryMan = new Person();
+        reqDeliveryMan.setId(request.getDeliveryManId());
+        deliveryEntity.setDeliveryMan(reqDeliveryMan);
+
+        Person customer = new Person();
+        customer.setId(request.getCustomerId());
+        deliveryEntity.setCustomer(customer);
+
         Delivery delivery = deliveryRepository.save(deliveryEntity);
-        response.setResponseCode(ResponseCode.SUCCESS);
-        response.setResponseMessage(ResponseMessage.SUCCESS);
+        response.setResponseCode(ResponseCode.SUCCESS.getCode());
+        response.setResponseMessage(ResponseMessage.SUCCESS.getMessage());
         response.setData(delivery);
         return response;
     }
@@ -65,10 +73,9 @@ public class DeliveryServiceImpl implements DeliveryService {
 
         Delivery delivery = deliveryRepository.findById(deliveryId)
                 .orElseThrow(() -> new NotFoundException(ResponseCode.NOT_FOUND, ResponseMessage.DELIVERY_NOT_FOUND));
-        ;
 
-        response.setResponseCode(ResponseCode.SUCCESS);
-        response.setResponseMessage(ResponseMessage.SUCCESS);
+        response.setResponseCode(ResponseCode.SUCCESS.getCode());
+        response.setResponseMessage(ResponseMessage.SUCCESS.getMessage());
         response.setData(delivery);
 
         return response;
@@ -93,8 +100,8 @@ public class DeliveryServiceImpl implements DeliveryService {
                 .map(this::mapToTopDeliveryManData)
                 .toList();
 
-        response.setResponseCode(ResponseCode.SUCCESS);
-        response.setResponseMessage(ResponseMessage.SUCCESS);
+        response.setResponseCode(ResponseCode.SUCCESS.getCode());
+        response.setResponseMessage(ResponseMessage.SUCCESS.getMessage());
         response.setData(data);
 
         return response;
