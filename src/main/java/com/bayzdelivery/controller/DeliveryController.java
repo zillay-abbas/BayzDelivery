@@ -12,23 +12,23 @@ import com.bayzdelivery.service.DeliveryService;
 import java.time.Instant;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/v1/delivery")
 public class DeliveryController {
 
     @Autowired
     DeliveryService deliveryService;
 
-    @PostMapping(path = "/v1/delivery")
+    @PostMapping
     public BaseResponse createNewDelivery(@RequestBody CreateNewDeliveryRequest delivery) {
         return deliveryService.save(delivery);
     }
 
-    @GetMapping(path = "/v1/delivery/{delivery-id}")
+    @GetMapping(path = "/{delivery-id}")
     public BaseResponse getDeliveryById(@PathVariable(name = "delivery-id", required = true) Long deliveryId) {
         return deliveryService.findById(deliveryId);
     }
 
-    @GetMapping(path = "/v1/delivery/top-earners")
+    @GetMapping(path = "/top-earners")
     public BaseResponse getTopDeliveryMenByCommission(
             @RequestParam(name = "start") Instant start,
             @RequestParam(name = "end") Instant end,

@@ -8,23 +8,23 @@ import org.springframework.web.bind.annotation.*;
 import com.bayzdelivery.service.PersonService;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/v1/person")
 public class PersonController {
 
   @Autowired
   PersonService personService;
 
-  @PostMapping(path = "/v1/person")
+  @PostMapping
   public BaseResponse register(@RequestBody RegisterPersonRequest request) {
     return personService.save(request);
   }
 
-  @GetMapping(path = "/v1/person")
+  @GetMapping
   public BaseResponse getAllPersons() {
     return personService.getAll();
   }
 
-  @GetMapping(path = "/v1/person/{person-id}")
+  @GetMapping(path = "/{person-id}")
   public BaseResponse getPersonById(@PathVariable(name="person-id", required=true)Long personId) {
     return personService.findById(personId);
   }
